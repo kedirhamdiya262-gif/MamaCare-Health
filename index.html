@@ -179,5 +179,36 @@ document.getElementById("answer").scrollIntoView();
 }
 update();
 </script>
+
+<section id="chatBox" hidden style="padding:20px;margin:20px;background:white;border-radius:20px;">
+<h2>🌸 Ask MamaCare</h2>
+<p>Type your question below.</p>
+
+<textarea id="question"
+placeholder="Write your question here..."
+style="width:100%;padding:15px;border:1px solid #ccc;border-radius:12px;font-size:16px;"
+rows="4"></textarea>
+
+<button type="button" id="sendQuestion"
+style="width:100%;padding:15px;background:#345747;color:white;border:0;border-radius:12px;margin-top:10px;">
+Send Question
+</button>
+
+<p id="chatReply" aria-live="polite"></p>
+</section>
+
+<script>
+document.getElementById("b4").onclick = function(){
+document.getElementById("chatBox").hidden = false;
+document.getElementById("chatBox").scrollIntoView({behavior:"smooth"});
+};
+
+document.getElementById("sendQuestion").onclick = function(){
+var q = document.getElementById("question").value.trim();
+document.getElementById("chatReply").textContent = q ?
+"AI chat is not connected yet. Please consult a healthcare professional. For emergencies, seek immediate medical care." :
+"Please write your question.";
+};
+</script>
 </body>
 </html>

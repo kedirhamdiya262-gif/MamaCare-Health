@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaCare Health</title>
+<style>
+* {box-sizing:border-box;}
+body {
+margin:0;
+font-family:Arial,sans-serif;
+background:#fff3f7;
+color:#345747;
+}
+header {
+background:#dcebdd;
+padding:30px 15px;
+text-align:center;
+border-radius:0 0 30px 30px;
+}
+main {
+max-width:550px;
+margin:auto;
+padding:20px;
+}
+button,select {
+width:100%;
+padding:17px;
+margin:8px 0;
+border:1px solid #ddd;
+border-radius:16px;
+background:white;
+color:#345747;
+font-size:17px;
+}
+button {cursor:pointer;}
+.emergency {
+background:#ffe0e0;
+color:#a32424;
+}
+#answer {
+background:white;
+padding:20px;
+border-radius:16px;
+line-height:1.7;
+margin-top:15px;
+}
+footer {
+padding:20px;
+text-align:center;
+font-size:13px;
+}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:50px">🌸</div>
+<h1>MamaCare Health</h1>
+<p id="welcome">Welcome, Mama 💗</p>
+</header>
+<main>
+<select id="lang">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+<option value="om">Afaan Oromoo</option>
+<option value="ar">العربية</option>
+<option value="si">සිංහල</option>
+</select>
+<button id="b0">🤰 Pregnancy Care</button>
+<button id="b1">🤱 Breastfeeding</button>
+<button id="b2">👶 Newborn Care</button>
+<button id="b3" class="emergency">🚨 Emergency Signs</button>
+<button id="b4">💬 Ask MamaCare</button>
+<div id="answer" aria-live="polite">Choose a topic.</div>
+</main>
+<footer id="note">Educational information only. Not a substitute for medical care.</footer>
+<script>
+var content = {
+en:[
+"Welcome, Mama 💗",
+"🤰 Pregnancy Care",
+"🤱 Breastfeeding",
+"👶 Newborn Care",
+"🚨 Emergency Signs",
+"💬 Ask MamaCare",
+"Attend regular antenatal appointments and eat nutritious food.",
+"Breastfeed on demand, usually 8–12 times in 24 hours.",
+"Place your baby on their back to sleep on a firm, flat surface.",
+"Seek emergency care immediately for heavy bleeding, seizures or severe breathing difficulty. A baby under 3 months with fever of 38°C or higher, difficulty waking, breathing problems or refusal to feed needs emergency care.",
+"AI chat is not connected yet. Please consult a healthcare professional.",
+"Choose a topic.",
+"Educational information only. Not a substitute for medical care."
+],
+am:[
+"እንኳን ደህና መጡ እናቴ 💗",
+"🤰 የእርግዝና እንክብካቤ",
+"🤱 ጡት ማጥባት",
+"👶 የአራስ እንክብካቤ",
+"🚨 የአደጋ ምልክቶች",
+"💬 MamaCare ይጠይቁ",
+"መደበኛ የእርግዝና ክትትል ያድርጉ። ገንቢ ምግብ ይመገቡ።",
+"ሕፃኑ በፈለገ ጊዜ ጡት ያጥቡ።",
+"ሕፃኑን በጀርባው በጠንካራና ጠፍጣፋ ቦታ ያስተኙ።",
+"ከፍተኛ ደም መፍሰስ፣ የሚጥል በሽታ መሰል መንቀጥቀጥ ወይም ከባድ የመተንፈስ ችግር ካለ ወዲያውኑ ሕክምና ያግኙ። ከ3 ወር በታች ሕፃን 38°C ወይም ከዚያ በላይ ትኩሳት፣ ለመንቃት መቸገር፣ የመተንፈስ ችግር ወይም ጡት አለመጥባት ካለበት ወዲያውኑ ሕክምና ያግኙ።",
+"AI ገና አልተገናኘም። የጤና ባለሙያ ያማክሩ።",
+"ርዕስ ይምረጡ።",
+"ለትምህርት ብቻ። ሕክምናን አይተካም።"
+],
+om:[
+"Baga nagaan dhuftan 💗",
+"🤰 Kunuunsa ulfaa",
+"🤱 Harma hoosisuu",
+"👶 Kunuunsa daa'imaa",
+"🚨 Mallattoolee balaa",
+"💬 MamaCare gaafadhaa",
+"Hordoffii ulfaa idilee godhaa. Nyaata madaalawaa nyaadhaa.",
+"Daa'ima yeroo barbaadu harma hoosisaa.",
+"Daa'ima bakka jabaataa fi diriiraa irratti dugdaan ciibsaa.",
+"Dhiigni baay'een yoo dhangala'e, gaggabdoon yoo mudate yookaan hafuura baafachuun yoo baay'ee rakkate, battalumatti mana yaalaa deemaa. Daa'imni ji'a 3 gadi ta'e ho'a 38°C fi isaa ol, dammaquu dadhabuu, hafuura baafachuu rakkachuu yookaan harma hodhuu diduu yoo qabaate, battalumatti yaala argadhaa.",
+"AI ammaaf hin hojjetu. Ogeessa fayyaa mariisisaa.",
+"Mata duree filadhaa.",
+"Barnoota qofa. Yaala fayyaa hin bakka bu'u."
+],
+ar:[
+"أهلاً بكِ يا أمي 💗",
+"🤰 رعاية الحمل",
+"🤱 الرضاعة الطبيعية",
+"👶 رعاية حديثي الولادة",
+"🚨 علامات الخطر",
+"💬 اسألي MamaCare",
+"تابعي الحمل بانتظام وتناولي غذاء متوازناً.",
+"أرضعي طفلك عند الطلب.",
+"ضعي طفلك على ظهره للنوم على سطح ثابت ومستوٍ.",
+"اطلبي الرعاية الطارئة فوراً عند النزيف الشديد أو التشنجات أو صعوبة التنفس الشديدة. يحتاج الطفل دون ثلاثة أشهر إلى رعاية طارئة عند حرارة 38 درجة أو أكثر أو صعوبة إيقاظه أو صعوبة التنفس أو رفض الرضاعة.",
+"الذكاء الاصطناعي غير متصل بعد. استشيري مختصاً صحياً.",
+"اختاري موضوعاً.",
+"للتثقيف فقط. لا يغني عن الرعاية الطبية."
+],
+si:[
+"සාදරයෙන් පිළිගනිමු 💗",
+"🤰 ගර්භණී සත්කාර",
+"🤱 මව්කිරි දීම",
+"👶 බිළිඳු සත්කාර",
+"🚨 අනතුරු සංඥා",
+"💬 MamaCare වෙතින් අසන්න",
+"නිතිපතා ගර්භණී සායනවලට සහභාගී වන්න.",
+"බිළිඳාට අවශ්‍ය විට මව්කිරි දෙන්න.",
+"බිළිඳා තද සහ පැතලි මතුපිටක පිටුපසට හරවා නිදිකරවන්න.",
+"අධික රුධිර වහනය, වලිප්පුව හෝ දැඩි හුස්ම ගැනීමේ අපහසුතාව ඇති විට වහාම හදිසි ප්‍රතිකාර ලබාගන්න. මාස 3ට අඩු බිළිඳෙකුට 38°C හෝ වැඩි උණක්, අවදි කිරීමට අපහසුතාවක්, හුස්ම ගැනීමේ අපහසුතාවක් හෝ කිරි බීම ප්‍රතික්ෂේප කිරීමක් තිබේ නම් වහාම හදිසි ප්‍රතිකාර ලබාගන්න.",
+"AI තවම සම්බන්ධ කර නැත. සෞඛ්‍ය වෘත්තිකයෙකු අමතන්න.",
+"මාතෘකාවක් තෝරන්න.",
+"අධ්‍යාපනය සඳහා පමණි. වෛද්‍ය ප්‍රතිකාර සඳහා ආදේශකයක් නොවේ."
+]
+};
+
+var lang = document.getElementById("lang");
+var topic = -1;
+
+function update(){
+var t = content[lang.value];
+document.documentElement.lang = lang.value;
+document.documentElement.dir = lang.value === "ar" ? "rtl" : "ltr";
+document.getElementById("welcome").textContent = t[0];
+for(var i=0;i<5;i++){
+document.getElementById("b"+i).textContent=t[i+1];
+}
+document.getElementById("answer").textContent=topic===-1?t[11]:t[topic+6];
+document.getElementById("note").textContent=t[12];
+}
+
+lang.onchange=update;
+
+for(let i=0;i<5;i++){
+document.getElementById("b"+i).onclick=function(){
+topic=i;
+update();
+document.getElementById("answer").scrollIntoView();
+};
+}
+update();
+</script>
+</body>
+</html>
